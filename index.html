@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rez Tech Industries, LLC</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f2ec;
+    --accent: #c8ff00;
+    --accent-dim: #9fcc00;
+    --gray: #888;
+    --border: rgba(245,242,236,0.12);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Syne', sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem 3rem;
+    border-bottom: 1px solid var(--border);
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(12px);
+  }
+
+  .nav-logo {
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--white);
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--accent); }
+
+  nav a {
+    color: var(--gray);
+    text-decoration: none;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  nav a:hover { color: var(--accent); }
+  .nav-links { display: flex; gap: 2rem; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 10rem 3rem 6rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -20%;
+    right: -10%;
+    width: 60vw;
+    height: 60vw;
+    border-radius: 50%;
+    border: 1px solid rgba(200,255,0,0.06);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    top: 5%;
+    right: 5%;
+    width: 35vw;
+    height: 35vw;
+    border-radius: 50%;
+    border: 1px solid rgba(200,255,0,0.04);
+    pointer-events: none;
+  }
+
+  .hero-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+  }
+
+  h1 {
+    font-size: clamp(3rem, 8vw, 7rem);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    max-width: 14ch;
+    margin-bottom: 2rem;
+  }
+
+  h1 em {
+    font-style: normal;
+    color: var(--accent);
+  }
+
+  .hero-sub {
+    font-size: 1.1rem;
+    color: var(--gray);
+    max-width: 44ch;
+    line-height: 1.7;
+    margin-bottom: 3rem;
+    font-weight: 400;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: var(--accent);
+    color: var(--black);
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.9rem 2rem;
+    text-decoration: none;
+    transition: background 0.2s, gap 0.2s;
+  }
+
+  .hero-cta:hover { background: var(--accent-dim); gap: 1.25rem; }
+
+  .hero-cta-arrow { font-size: 1rem; }
+
+  /* STATS BAR */
+  .stats-bar {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 0 3rem;
+  }
+
+  .stat {
+    padding: 2rem 0;
+    border-right: 1px solid var(--border);
+  }
+
+  .stat:last-child { border-right: none; padding-left: 3rem; }
+  .stat:not(:first-child) { padding-left: 3rem; }
+
+  .stat-num {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gray);
+  }
+
+  /* SECTION SHARED */
+  section { padding: 6rem 3rem; }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+
+  h2 {
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 2rem;
+  }
+
+  /* IP GRID */
+  .ip-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-top: 3rem;
+  }
+
+  .ip-card {
+    background: var(--black);
+    padding: 2rem;
+    transition: background 0.2s;
+  }
+
+  .ip-card:hover { background: #111; }
+
+  .ip-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .ip-card h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.02em;
+  }
+
+  .ip-card p {
+    font-size: 0.85rem;
+    color: var(--gray);
+    line-height: 1.6;
+  }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .about-text p {
+    color: var(--gray);
+    margin-bottom: 1.25rem;
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+
+  .about-text p strong { color: var(--white); font-weight: 600; }
+
+  .about-aside {
+    border-left: 1px solid var(--border);
+    padding-left: 3rem;
+  }
+
+  .aside-item {
+    margin-bottom: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .aside-item:last-child { border-bottom: none; margin-bottom: 0; }
+
+  .aside-item-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.4rem;
+  }
+
+  .aside-item p {
+    font-size: 0.9rem;
+    color: var(--gray);
+  }
+
+  /* CONTACT */
+  .contact-section {
+    background: #0e0e0e;
+    border-top: 1px solid var(--border);
+  }
+
+  .contact-inner {
+    max-width: 600px;
+  }
+
+  .contact-inner p {
+    color: var(--gray);
+    margin-bottom: 2rem;
+    font-size: 1rem;
+  }
+
+  .contact-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--accent);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.9rem;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(200,255,0,0.3);
+    padding-bottom: 2px;
+    transition: border-color 0.2s;
+  }
+
+  .contact-link:hover { border-color: var(--accent); }
+
+  /* FOOTER */
+  footer {
+    padding: 2rem 3rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: #444;
+    letter-spacing: 0.08em;
+  }
+
+  /* FADE IN */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { padding: 8rem 1.5rem 4rem; }
+    .stats-bar { grid-template-columns: 1fr; padding: 0 1.5rem; }
+    .stat { border-right: none; border-bottom: 1px solid var(--border); padding: 1.5rem 0; }
+    .stat:last-child { padding-left: 0; }
+    .stat:not(:first-child) { padding-left: 0; }
+    section { padding: 4rem 1.5rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .about-aside { border-left: none; border-top: 1px solid var(--border); padding-left: 0; padding-top: 2rem; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; padding: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">Rez<span>Tech</span></a>
+  <div class="nav-links">
+    <a href="#ip">Portfolio</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-label fade-in">Edinburg, Texas &mdash; Est. 2024</p>
+  <h1 class="fade-in">Inventing at the <em>Edge</em> of What's Possible</h1>
+  <p class="hero-sub fade-in">Rez Tech Industries is an independent invention and IP development company building across AI, neurotechnology, biomedical, clean energy, and beyond.</p>
+  <a href="#contact" class="hero-cta fade-in">Get in Touch <span class="hero-cta-arrow">&#8594;</span></a>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat fade-in">
+    <div class="stat-num">15</div>
+    <div class="stat-label">IP Assets Documented</div>
+  </div>
+  <div class="stat fade-in">
+    <div class="stat-num">7+</div>
+    <div class="stat-label">Industry Verticals</div>
+  </div>
+  <div class="stat fade-in">
+    <div class="stat-num">1</div>
+    <div class="stat-label">Provisional Patent Filed</div>
+  </div>
+</div>
+
+<!-- IP PORTFOLIO -->
+<section id="ip">
+  <p class="section-label fade-in">IP Portfolio</p>
+  <h2 class="fade-in">Technology<br>Across Verticals</h2>
+
+  <div class="ip-grid">
+
+    <div class="ip-card fade-in">
+      <span class="ip-tag">AI / Software</span>
+      <h3>UACP — Universal Agent Communication Protocol</h3>
+      <p>A protocol layer enabling AI agents of any architecture to communicate in real time through a unified translation and routing layer. Working proof-of-concept demonstrated.</p>
+    </div>
+
+    <div class="ip-card fade-in">
+      <span class="ip-tag">Neurotechnology</span>
+      <h3>PRCS — Pineal Resonance Calibration System</h3>
+      <p>Non-invasive AI-driven neuromodulation wearable with tri-modal biofeedback measuring melatonin output and inflammatory markers in real time. In active research collaboration.</p>
+    </div>
+
+    <div class="ip-card fade-in">
+      <span class="ip-tag">Automotive Safety</span>
+      <h3>BLR — Brake Light Regulator</h3>
+      <p>Vehicle safety device providing variable brake light intensity proportional to braking force. Provisional patent on file (PPA Serial No. 63/646,087).</p>
+    </div>
+
+    <div class="ip-card fade-in">
+      <span class="ip-tag">Hospitality AI</span>
+      <h3>AHBS — Adaptive Hospitality Behavioral Simulation</h3>
+      <p>AI training platform simulating real-world hospitality scenarios to develop staff behavioral competencies and service excellence at scale.</p>
+    </div>
+
+    <div class="ip-card fade-in">
+      <span class="ip-tag">Elder Care</span>
+      <h3>Life's Canvas</h3>
+      <p>AI-personalized immersive experience platform designed for aging adults, delivering adaptive content to support cognitive engagement and emotional wellbeing.</p>
+    </div>
+
+    <div class="ip-card fade-in">
+      <span class="ip-tag">Pharmaceutical</span>
+      <h3>DAPT — Dual-Layer Analgesic-PAMORA Transdermal Patch</h3>
+      <p>Novel transdermal delivery system combining analgesic and PAMORA compounds in a dual-layer architecture for improved patient outcomes.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" style="background:#0a0a0a; border-top:1px solid var(--border);">
+  <p class="section-label fade-in">About</p>
+  <div class="about-grid">
+    <div class="about-text fade-in">
+      <h2>Independent Inventor.<br>Full-Stack Creator.</h2>
+      <p>Rez Tech Industries, LLC is founded and operated by <strong>Francisco "Frankie" Alvarez</strong> — a professional recording artist, songwriter, and independent inventor based in Edinburg, Texas.</p>
+      <p>With a 15-asset IP portfolio spanning software, neurotechnology, biomedical, clean energy, and more, Rez Tech pursues invention at the intersection of emerging science and practical application.</p>
+      <p>Active research collaborations include Yale University School of Medicine. Corporate outreach spans Bosch, NVIDIA, Microsoft, AstraZeneca, Brookdale Senior Living, and Denny's Corporation.</p>
+    </div>
+    <div class="about-aside fade-in">
+      <div class="aside-item">
+        <div class="aside-item-label">Entity</div>
+        <p>Rez Tech Industries, LLC<br>Edinburg, Texas, USA</p>
+      </div>
+      <div class="aside-item">
+        <div class="aside-item-label">Founder</div>
+        <p>Francisco "Frankie" Alvarez<br>Inventor &amp; Creative Entrepreneur</p>
+      </div>
+      <div class="aside-item">
+        <div class="aside-item-label">Active Collaborations</div>
+        <p>Yale University School of Medicine<br>South Texas College of Law (Patent Clinic)</p>
+      </div>
+      <div class="aside-item">
+        <div class="aside-item-label">NDA Available</div>
+        <p>Full documentation provided under NDA upon request</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <div class="contact-inner">
+    <p class="section-label fade-in">Contact</p>
+    <h2 class="fade-in">Let's Talk.</h2>
+    <p class="fade-in">For partnership inquiries, licensing discussions, research collaboration, or media — reach out directly.</p>
+    <a href="mailto:frankierez@gmail.com" class="contact-link fade-in">frankierez@gmail.com &#8594;</a>
+  </div>
+</section>
+
+<footer>
+  <span>&copy; 2024&ndash;2026 Rez Tech Industries, LLC. All rights reserved.</span>
+  <span>Edinburg, Texas, USA</span>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 60);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
