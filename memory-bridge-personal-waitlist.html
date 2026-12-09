@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>MEMORY BRIDGE Personal Waitlist</title>
+    <meta name="description" content="MEMORY BRIDGE Personal moves your AI assistant memory to the next assistant, and keeps two assistants telling the same story. Join the waitlist by email — no card needed." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f6f4ef;
+        --bg-white: #ffffff;
+        --surface: #ffffff;
+        --surface-alt: #f1eee6;
+        --ink: #13151a;
+        --ink-soft: #2b2f36;
+        --muted: #4d525b;
+        --faint: #6b7078;
+        --blue: #1d4fb8;
+        --blue-hover: #17409a;
+        --blue-soft: #e8eefb;
+        --line: #e2ddd0;
+        --line-soft: #ebe7dc;
+        --dark-bg: #13151a;
+        --dark-ink: #f4f2ec;
+        --dark-muted: #c9ccd2;
+        --amber: #e9a13b;
+        --radius: 16px;
+        --radius-sm: 12px;
+        --max: 1180px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #17181c;
+          --bg-white: #1d1f24;
+          --surface: #22242a;
+          --surface-alt: #202228;
+          --ink: #f2f0ea;
+          --ink-soft: #e3e1da;
+          --muted: #b7bac2;
+          --faint: #9a9ea8;
+          --blue: #6f9bf0;
+          --blue-hover: #8db1f4;
+          --blue-soft: #232c42;
+          --line: #33363e;
+          --line-soft: #2b2e35;
+          --dark-bg: #0e0f12;
+          --dark-ink: #f4f2ec;
+          --dark-muted: #c9ccd2;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+      }
+      body {
+        margin: 0;
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      button, input, select, textarea { font: inherit; }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      a { color: var(--blue); }
+      .wrap { max-width: var(--max); margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+      @media (max-width: 560px) { .wrap { padding-left: 18px; padding-right: 18px; } }
+
+      /* ---------- Top bar ---------- */
+      .topbar {
+        display: flex; align-items: center; justify-content: space-between; gap: 16px;
+        padding-top: 20px; padding-bottom: 8px;
+      }
+      .brand { font-size: 19px; letter-spacing: 0.01em; color: var(--ink); text-decoration: none; white-space: nowrap; }
+      .topbar .btn { white-space: nowrap; flex: none; }
+      .brand strong { font-weight: 800; letter-spacing: 0.02em; }
+      .brand span { font-weight: 500; color: var(--muted); }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        border: 0; cursor: pointer; text-decoration: none; font-weight: 600;
+        border-radius: 12px; padding: 12px 22px; min-height: 48px; font-size: 16px;
+        transition: background 0.15s ease, transform 0.15s ease;
+      }
+      .btn:active { transform: translateY(1px); }
+      .btn-dark { background: var(--ink); color: var(--bg); }
+      @media (prefers-color-scheme: dark) { .btn-dark { background: #f2f0ea; color: #13151a; } }
+      .btn-dark:hover { opacity: 0.88; }
+      .btn-blue { background: var(--blue); color: #fff; }
+      @media (prefers-color-scheme: dark) { .btn-blue { color: #0e1424; } }
+      .btn-blue:hover { background: var(--blue-hover); }
+      .btn-sm { padding: 10px 18px; min-height: 44px; font-size: 15px; border-radius: 10px; }
+
+      /* ---------- Hero ---------- */
+      .hero { padding-top: 64px; padding-bottom: 72px; }
+      .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 56px; align-items: center; }
+      .eyebrow {
+        font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+        color: var(--blue); margin: 0 0 20px;
+      }
+      h1 {
+        font-size: clamp(40px, 5.6vw, 64px); line-height: 1.06; letter-spacing: -0.02em;
+        font-weight: 800; margin: 0 0 24px; color: var(--ink);
+      }
+      .lede { font-size: 19px; line-height: 1.6; color: var(--muted); margin: 0 0 32px; max-width: 34em; }
+      .lede strong { color: var(--ink-soft); font-weight: 600; }
+
+      .bridge-diagram { display: flex; flex-direction: column; gap: 0; }
+      .bridge-card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 22px 24px;
+      }
+      .bridge-card .tag {
+        font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+        color: var(--faint); margin: 0 0 8px;
+      }
+      .bridge-card p { margin: 0; font-size: 17px; line-height: 1.5; color: var(--ink-soft); }
+      .bridge-link {
+        display: flex; align-items: center; justify-content: center; gap: 10px;
+        padding: 12px 0; color: var(--blue); font-weight: 700; font-size: 13px;
+        letter-spacing: 0.1em; text-transform: uppercase;
+      }
+      .bridge-link svg { flex: none; }
+
+      /* ---------- Waitlist form ---------- */
+      .join-form { margin-top: 4px; }
+      .join-row { display: flex; gap: 10px; flex-wrap: wrap; }
+      .join-row input[type="email"] {
+        flex: 1 1 260px; min-height: 52px; padding: 12px 16px; font-size: 16px;
+        border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink);
+      }
+      .join-row input[type="email"]::placeholder { color: var(--faint); }
+      .join-row input[type="email"]:focus { outline: 2px solid var(--blue); outline-offset: 1px; border-color: var(--blue); }
+      .join-row .btn { min-height: 52px; }
+      .join-note { font-size: 14.5px; color: var(--faint); margin: 12px 0 0; }
+      .form-status { font-size: 15px; margin: 14px 0 0; display: none; }
+      .form-status.show { display: block; }
+      .form-status.ok { color: var(--blue); font-weight: 600; }
+      .form-status.err { color: #b3372a; font-weight: 600; }
+      @media (prefers-color-scheme: dark) { .form-status.err { color: #f0937f; } }
+
+      /* ---------- Proof strip ---------- */
+      .proof {
+        border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft);
+        background: var(--bg-white);
+      }
+      .proof-inner {
+        display: flex; flex-wrap: wrap; gap: 12px 48px; align-items: baseline;
+        padding-top: 26px; padding-bottom: 26px;
+      }
+      .proof .stat { display: flex; align-items: baseline; gap: 10px; }
+      .proof .num { font-size: 30px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); }
+      .proof .lbl { font-size: 15px; color: var(--muted); max-width: 22em; }
+
+      /* ---------- Sections ---------- */
+      section.block { padding: 72px 0; }
+      section.white { background: var(--bg-white); border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); }
+      h2 { font-size: clamp(30px, 3.6vw, 40px); line-height: 1.15; letter-spacing: -0.015em; font-weight: 800; margin: 0 0 14px; color: var(--ink); }
+      .section-sub { font-size: 18px; color: var(--muted); margin: 0 0 36px; }
+
+      .cards-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 36px; }
+      .problem-card { background: var(--surface-alt); border-radius: var(--radius); padding: 26px; }
+      .problem-card h3 { font-size: 19px; font-weight: 700; margin: 0 0 10px; color: var(--ink); letter-spacing: -0.01em; }
+      .problem-card p { margin: 0; font-size: 16px; color: var(--muted); line-height: 1.55; }
+
+      .cards-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 36px; }
+      .include-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; }
+      .include-card .n { font-size: 15px; font-weight: 700; color: var(--blue); margin: 0 0 10px; }
+      .include-card h3 { font-size: 19px; font-weight: 700; margin: 0 0 10px; color: var(--ink); letter-spacing: -0.01em; }
+      .include-card p { margin: 0; font-size: 15.5px; color: var(--muted); line-height: 1.55; }
+
+      /* ---------- Story (dark) ---------- */
+      .story { background: var(--dark-bg); color: var(--dark-ink); padding: 72px 0; }
+      .story-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 56px; }
+      .story .eyebrow { color: var(--amber); }
+      .story h2 { color: var(--dark-ink); margin-bottom: 0; }
+      .story p { font-size: 18px; line-height: 1.65; color: var(--dark-muted); margin: 0 0 20px; }
+      .story p:last-child { margin-bottom: 0; }
+      .story p strong { color: var(--dark-ink); font-weight: 600; }
+
+      /* ---------- Pricing ---------- */
+      .price-grid { display: grid; grid-template-columns: minmax(0, 420px); gap: 18px; margin-top: 8px; }
+      .price-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; }
+      .price-card.best { border: 2px solid var(--blue); }
+      .price-card .plan { font-size: 15px; font-weight: 600; color: var(--muted); margin: 0 0 12px; }
+      .price-card.best .plan { color: var(--blue); font-weight: 700; }
+      .price-card .amount { display: flex; align-items: baseline; gap: 6px; margin: 0 0 14px; }
+      .price-card .amount .big { font-size: 52px; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); line-height: 1; }
+      .price-card .amount .per { font-size: 17px; color: var(--muted); font-weight: 500; }
+      .price-card .terms { margin: 0; font-size: 15.5px; color: var(--muted); }
+
+      .join-panel {
+        margin-top: 40px; background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 30px;
+      }
+      .join-panel h3 { font-size: 22px; font-weight: 800; letter-spacing: -0.01em; margin: 0 0 8px; color: var(--ink); }
+      .join-panel > p { margin: 0 0 20px; color: var(--muted); font-size: 16.5px; max-width: 42em; }
+      .field { margin-bottom: 14px; }
+      .field label { display: block; font-size: 14px; font-weight: 600; color: var(--ink-soft); margin-bottom: 6px; }
+      .field input {
+        width: 100%; min-height: 52px; padding: 12px 16px; font-size: 16px;
+        border: 1px solid var(--line); border-radius: 12px; background: var(--bg-white); color: var(--ink);
+      }
+      .field input::placeholder { color: var(--faint); }
+      .field input:focus { outline: 2px solid var(--blue); outline-offset: 1px; border-color: var(--blue); }
+      .field .opt { font-weight: 400; color: var(--faint); }
+
+      /* ---------- Questions ---------- */
+      .qa-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px 40px; margin-top: 36px; }
+      .qa h3 { font-size: 18px; font-weight: 700; margin: 0 0 8px; color: var(--ink); letter-spacing: -0.01em; }
+      .qa p { margin: 0; font-size: 16px; color: var(--muted); line-height: 1.55; }
+
+      /* ---------- Footer ---------- */
+      footer { padding: 30px 0 40px; }
+      .footer-inner { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; justify-content: space-between; }
+      footer p { margin: 0; font-size: 14.5px; color: var(--faint); }
+      footer a { font-size: 14.5px; text-decoration: underline; text-underline-offset: 3px; padding: 6px 0; display: inline-block; }
+
+      /* ---------- Responsive ---------- */
+      @media (max-width: 980px) {
+        .cards-4 { grid-template-columns: repeat(2, 1fr); }
+        .story-grid { grid-template-columns: 1fr; gap: 28px; }
+      }
+      @media (max-width: 860px) {
+        .hero { padding-top: 44px; padding-bottom: 56px; }
+        .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+        .cards-3 { grid-template-columns: 1fr; }
+        .qa-grid { grid-template-columns: 1fr; gap: 28px; }
+        section.block { padding: 56px 0; }
+        .story { padding: 56px 0; }
+      }
+      @media (max-width: 560px) {
+        .cards-4 { grid-template-columns: 1fr; }
+        .price-grid { grid-template-columns: 1fr; }
+        .join-row { flex-direction: column; }
+        .join-row input[type="email"] { flex: none; width: 100%; }
+        .join-row .btn { width: 100%; }
+        .brand { font-size: 16px; }
+        .topbar .btn { padding: 10px 14px; font-size: 14px; }
+        .join-panel { padding: 22px; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="wrap topbar">
+      <a class="brand" href="#top"><strong>MEMORY&nbsp;BRIDGE</strong> <span>Personal</span></a>
+      <a class="btn btn-dark btn-sm" href="#join">Join the waitlist</a>
+    </header>
+
+    <main id="top">
+      <!-- Hero -->
+      <div class="wrap hero">
+        <div class="hero-grid">
+          <div>
+            <p class="eyebrow">For people who use more than one AI</p>
+            <h1>Your AI shouldn&rsquo;t forget you when you switch.</h1>
+            <p class="lede">You spent months teaching one assistant who you are, how you work and what you&rsquo;re building. <strong>MEMORY BRIDGE</strong> moves that memory to the next assistant, and keeps two assistants telling the same story, so you never start from zero again.</p>
+            <form class="join-form" data-join-form novalidate>
+              <div class="join-row">
+                <input type="email" name="email" autocomplete="email" inputmode="email" placeholder="Your email address" aria-label="Your email address" required />
+                <button type="submit" class="btn btn-blue">Join the waitlist — $75 one time</button>
+              </div>
+              <p class="join-note">Join the waitlist by email. No card needed. One-time price: $75 — no subscription.</p>
+              <p class="form-status" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+          <div class="bridge-diagram" aria-label="How MEMORY BRIDGE works">
+            <div class="bridge-card">
+              <p class="tag">Assistant A knows</p>
+              <p>Your projects, your people, how you like answers written.</p>
+            </div>
+            <div class="bridge-link" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16V4M7 4L3 8M7 4l4 4M17 8v12m0 0 4-4m-4 4-4-4"/></svg>
+              Memory Bridge
+            </div>
+            <div class="bridge-card">
+              <p class="tag">Assistant B knows it too</p>
+              <p>Same facts, checked before they&rsquo;re saved. Nothing to re-explain.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Proof -->
+      <div class="proof">
+        <div class="wrap proof-inner">
+          <div class="stat"><span class="num">1,009</span><span class="lbl">conversations moved from one assistant to another &mdash; the run this kit was built from</span></div>
+          <div class="stat"><span class="num">2</span><span class="lbl">assistants from different companies, working from the same facts every day</span></div>
+          <div class="stat"><span class="num">0</span><span class="lbl">facts saved before they&rsquo;re checked</span></div>
+        </div>
+      </div>
+
+      <!-- Problem -->
+      <section class="block white">
+        <div class="wrap">
+          <h2>The problem nobody warns you about</h2>
+          <div class="cards-3">
+            <div class="problem-card">
+              <h3>Switching means starting over</h3>
+              <p>A new assistant meets a stranger. Months of context stay behind in the old one.</p>
+            </div>
+            <div class="problem-card">
+              <h3>Two assistants, two stories</h3>
+              <p>Use two, and each one remembers a different version of your life and your work.</p>
+            </div>
+            <div class="problem-card">
+              <h3>Your memory is locked in one app</h3>
+              <p>What an assistant knows about you should belong to you, not to the app you happened to start with.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- What's included -->
+      <section class="block">
+        <div class="wrap">
+          <h2>What you get</h2>
+          <p class="section-sub" style="margin-bottom:0">Everything below is included in the one-time purchase. Pay once — it&rsquo;s yours to keep.</p>
+          <div class="cards-4">
+            <div class="include-card">
+              <p class="n">01</p>
+              <h3>The Move</h3>
+              <p>Step-by-step guidance to carry what one assistant knows about you into another, in plain language.</p>
+            </div>
+            <div class="include-card">
+              <p class="n">02</p>
+              <h3>The Sync</h3>
+              <p>A routine that keeps two assistants from different companies in agreement, week after week.</p>
+            </div>
+            <div class="include-card">
+              <p class="n">03</p>
+              <h3>Check before you trust</h3>
+              <p>Nothing becomes &ldquo;memory&rdquo; until it&rsquo;s checked against your own records. Wrong facts don&rsquo;t spread.</p>
+            </div>
+            <div class="include-card">
+              <p class="n">04</p>
+              <h3>Updates for 12 months</h3>
+              <p>When an assistant changes how its memory works, your kit is updated — updates are included for 12 months. After that, an optional paid refresh is available if you want it.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Story -->
+      <section class="story">
+        <div class="wrap story-grid">
+          <div>
+            <p class="eyebrow">Built by someone who needed it</p>
+            <h2>I moved my whole working life from one AI to another.</h2>
+          </div>
+          <div>
+            <p>I&rsquo;m <strong>Frankie Alvarez</strong>, an independent inventor in Edinburg, Texas. My business runs on AI assistants: hundreds of companies, emails, follow-ups and decisions. When I added a second assistant from a different company, it knew none of it.</p>
+            <p>So I built MEMORY BRIDGE. Since November 25, 2026 it has kept two assistants from different companies working from the same facts, every day, with nothing saved until it&rsquo;s checked. Now I&rsquo;m making it for everyone who is tired of starting over.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pricing + join -->
+      <section class="block" id="join">
+        <div class="wrap">
+          <h2>One price. Pay once.</h2>
+          <p class="section-sub">No subscription. Join the waitlist now and lock in the $75 one-time price when we open.</p>
+          <div class="price-grid">
+            <div class="price-card best">
+              <p class="plan">One-time purchase</p>
+              <p class="amount"><span class="big">$75</span><span class="per">one time</span></p>
+              <p class="terms">Pay once and it&rsquo;s yours to keep. No monthly bill, no yearly renewal, no subscription. Kit updates included for 12 months — after that, updates are an optional paid refresh.</p>
+            </div>
+          </div>
+
+          <div class="join-panel">
+            <h3>Join the waitlist</h3>
+            <p>Joining is free and takes one email. Tap Join and your email app opens with your signup ready to send &mdash; every signup lands directly with Frankie.</p>
+            <form data-join-form novalidate>
+              <div class="field">
+                <label for="join-email">Your email address</label>
+                <input id="join-email" type="email" name="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required />
+              </div>
+              <div class="field">
+                <label for="join-assistants">Which assistants do you use? <span class="opt">(optional &mdash; so yours are covered at launch)</span></label>
+                <input id="join-assistants" type="text" name="assistants" autocomplete="off" placeholder="e.g. ChatGPT and Claude" />
+              </div>
+              <button type="submit" class="btn btn-blue">Join the waitlist</button>
+              <p class="form-status" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- Questions -->
+      <section class="block white">
+        <div class="wrap">
+          <h2>Questions</h2>
+          <div class="qa-grid">
+            <div class="qa">
+              <h3>Which assistants does it work with?</h3>
+              <p>It&rsquo;s built for the major chat assistants. Tell us which ones you use when you join, and we&rsquo;ll make sure yours are covered at launch.</p>
+            </div>
+            <div class="qa">
+              <h3>Do you see my data?</h3>
+              <p>No. You run it yourself, and your memory stays in your own accounts.</p>
+            </div>
+            <div class="qa">
+              <h3>Do I need to be technical?</h3>
+              <p>No. If you can copy, paste and follow steps, you can use it. It was built by a non-programmer.</p>
+            </div>
+            <div class="qa">
+              <h3>What does joining the waitlist cost?</h3>
+              <p>Nothing. You&rsquo;ll hear first when it opens. When you buy, it&rsquo;s $75 one time — no subscription.</p>
+            </div>
+            <div class="qa">
+              <h3>How long are updates included?</h3>
+              <p>For 12 months from purchase. After that, you can buy an optional paid refresh if you want the latest updates — the kit you bought is yours to keep either way.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap footer-inner">
+        <p>MEMORY BRIDGE is a FORREZT product &middot; Francisco H. Alvarez, Edinburg, Texas</p>
+        <a href="mailto:frankierez@gmail.com">frankierez@gmail.com</a>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var OWNER = "frankierez@gmail.com";
+        function handle(form) {
+          form.addEventListener("submit", function (e) {
+            e.preventDefault();
+            var status = form.querySelector(".form-status");
+            var emailInput = form.querySelector('input[name="email"]');
+            var assistantsInput = form.querySelector('input[name="assistants"]');
+            var email = (emailInput.value || "").trim();
+            function show(msg, cls) {
+              status.textContent = msg;
+              status.className = "form-status show " + cls;
+            }
+            if (!email || email.indexOf("@") < 1 || email.indexOf(".") < 0) {
+              show("Please enter a valid email address so we can reach you when the waitlist opens.", "err");
+              emailInput.focus();
+              return;
+            }
+            var assistants = assistantsInput ? (assistantsInput.value || "").trim() : "";
+            var subject = "MEMORY BRIDGE Personal — Waitlist signup";
+            var lines = [
+              "Please add me to the MEMORY BRIDGE Personal waitlist.",
+              "",
+              "My email: " + email
+            ];
+            if (assistants) lines.push("Assistants I use: " + assistants);
+            lines.push("", "I want MEMORY BRIDGE Personal for the one-time price of $75 when it opens — no subscription.");
+            var href = "mailto:" + OWNER +
+              "?subject=" + encodeURIComponent(subject) +
+              "&body=" + encodeURIComponent(lines.join("\n"));
+            show("Your email app is opening with your signup ready — just press Send there and you're on the list. If nothing opens, email " + OWNER + " directly.", "ok");
+            window.location.href = href;
+          });
+        }
+        var forms = document.querySelectorAll("[data-join-form]");
+        for (var i = 0; i < forms.length; i++) handle(forms[i]);
+      })();
+    </script>
+  </body>
+</html>
