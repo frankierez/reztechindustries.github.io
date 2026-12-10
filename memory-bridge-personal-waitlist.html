@@ -185,9 +185,10 @@
       .story p strong { color: var(--dark-ink); font-weight: 600; }
 
       /* ---------- Pricing ---------- */
-      .price-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 380px)); gap: 18px; margin-top: 8px; }
+      .price-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 8px; }
       .price-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; }
       .price-card.best { border: 2px solid var(--blue); }
+      @media (max-width: 980px) { .price-grid { grid-template-columns: 1fr; max-width: 520px; } }
       .price-card .plan { font-size: 15px; font-weight: 600; color: var(--muted); margin: 0 0 12px; }
       .price-card.best .plan { color: var(--blue); font-weight: 700; }
       .price-card .amount { display: flex; align-items: baseline; gap: 6px; margin: 0 0 14px; }
@@ -366,7 +367,7 @@
       <section class="block" id="join">
         <div class="wrap">
           <h2>Pay once. No subscription.</h2>
-          <p class="section-sub">Version 1 is $75 one time. Version 2 adds &ldquo;pick up where you left off&rdquo; and launches January 9, 2027 at $89.99.</p>
+          <p class="section-sub">Version 1 is $75 one time. Version 2 adds &ldquo;pick up where you left off&rdquo; and launches January 9, 2027 at $89.99. Add the Rules Pack for $29.</p>
           <div class="price-grid">
             <div class="price-card best">
               <p class="plan">Version 1 &middot; Available now</p>
@@ -378,6 +379,12 @@
               <p class="plan">Version 2 &middot; Launches January 9, 2027</p>
               <p class="amount"><span class="big">$89.99</span><span class="per">one time</span></p>
               <p class="terms">Everything in Version 1, plus pick up where you left off: get cut off mid-task or switch assistants, and the next one knows where you stopped, checks what&rsquo;s done, and carries on.</p>
+            </div>
+            <div class="price-card">
+              <p class="plan">Add-on &middot; Rules Pack &middot; Available now</p>
+              <p class="amount"><span class="big">$29</span><span class="per">one time</span></p>
+              <p class="terms">Memory makes your AI remember you. Rules make it behave. Ten copy-and-paste rules that stop your AI from sending too early, guessing at facts, or saying &lsquo;done&rsquo; when it isn&rsquo;t. Works with any assistant.</p>
+              <p style="margin: 18px 0 0;"><a class="btn btn-dark" href="https://frankieez.gumroad.com/l/wpykuw">Buy the Rules Pack — $29</a></p>
             </div>
           </div>
 
@@ -419,7 +426,7 @@
             </div>
             <div class="qa">
               <h3>What does it cost?</h3>
-              <p>Version 1 is $75 one time, available now on <a href="https://frankieez.gumroad.com/l/gsdtfr">Gumroad</a>. Version 2 is $89.99 one time from January 9, 2027. Joining the Version 2 waitlist is free. No subscription.</p>
+              <p>Version 1 is $75 one time, available now on <a href="https://frankieez.gumroad.com/l/gsdtfr">Gumroad</a>. Version 2 is $89.99 one time from January 9, 2027. The Rules Pack add-on is $29 on <a href="https://frankieez.gumroad.com/l/wpykuw">Gumroad</a>. Joining the Version 2 waitlist is free. No subscription.</p>
             </div>
             <div class="qa">
               <h3>How long are updates included?</h3>
