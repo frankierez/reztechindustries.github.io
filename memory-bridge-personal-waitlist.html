@@ -185,7 +185,7 @@
       .story p strong { color: var(--dark-ink); font-weight: 600; }
 
       /* ---------- Pricing ---------- */
-      .price-grid { display: grid; grid-template-columns: minmax(0, 420px); gap: 18px; margin-top: 8px; }
+      .price-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 380px)); gap: 18px; margin-top: 8px; }
       .price-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; }
       .price-card.best { border: 2px solid var(--blue); }
       .price-card .plan { font-size: 15px; font-weight: 600; color: var(--muted); margin: 0 0 12px; }
@@ -264,9 +264,9 @@
             <form class="join-form" data-join-form novalidate>
               <div class="join-row">
                 <input type="email" name="email" autocomplete="email" inputmode="email" placeholder="Your email address" aria-label="Your email address" required />
-                <button type="submit" class="btn btn-blue">Join the waitlist — $89.99 one time</button>
+                <button type="submit" class="btn btn-blue">Join the waitlist — $75 one time</button>
               </div>
-              <p class="join-note">Launching January 9, 2027. Join the waitlist by email. No card needed. One-time price: $89.99 — no subscription.</p>
+              <p class="join-note">Join the waitlist by email. No card needed. Version 1: $75 one time. Version 2 launches January 9, 2027 at $89.99. No subscription.</p>
               <p class="form-status" role="status" aria-live="polite"></p>
             </form>
           </div>
@@ -364,13 +364,18 @@
       <!-- Pricing + join -->
       <section class="block" id="join">
         <div class="wrap">
-          <h2>One price. Pay once. Launching January 9, 2027.</h2>
-          <p class="section-sub">No subscription. Join the waitlist now and lock in the $89.99 one-time price when we open.</p>
+          <h2>Pay once. No subscription.</h2>
+          <p class="section-sub">Version 1 is $75 one time. Version 2 adds &ldquo;pick up where you left off&rdquo; and launches January 9, 2027 at $89.99.</p>
           <div class="price-grid">
             <div class="price-card best">
-              <p class="plan">One-time purchase</p>
+              <p class="plan">Version 1 &middot; Join now</p>
+              <p class="amount"><span class="big">$75</span><span class="per">one time</span></p>
+              <p class="terms">The Move and The Sync, check-before-you-trust, and kit updates for 12 months. Pay once and it&rsquo;s yours to keep. No subscription.</p>
+            </div>
+            <div class="price-card">
+              <p class="plan">Version 2 &middot; Launches January 9, 2027</p>
               <p class="amount"><span class="big">$89.99</span><span class="per">one time</span></p>
-              <p class="terms">Pay once and it&rsquo;s yours to keep. No monthly bill, no yearly renewal, no subscription. Kit updates included for 12 months — after that, updates are an optional paid refresh.</p>
+              <p class="terms">Everything in Version 1, plus pick up where you left off: get cut off mid-task or switch assistants, and the next one knows where you stopped, checks what&rsquo;s done, and carries on.</p>
             </div>
           </div>
 
@@ -412,7 +417,7 @@
             </div>
             <div class="qa">
               <h3>What does joining the waitlist cost?</h3>
-              <p>Nothing. You&rsquo;ll hear first when it opens. When you buy, it&rsquo;s $89.99 one time — no subscription.</p>
+              <p>Nothing. You&rsquo;ll hear first when it opens. When you buy, Version 1 is $75 one time, and Version 2 is $89.99 one time from January 9, 2027 — no subscription.</p>
             </div>
             <div class="qa">
               <h3>How long are updates included?</h3>
@@ -457,7 +462,7 @@
               "My email: " + email
             ];
             if (assistants) lines.push("Assistants I use: " + assistants);
-            lines.push("", "I want MEMORY BRIDGE Personal for the one-time price of $89.99 when it opens — no subscription.");
+            lines.push("", "I want MEMORY BRIDGE Personal Version 1 for the one-time price of $75 — no subscription.");
             var href = "mailto:" + OWNER +
               "?subject=" + encodeURIComponent(subject) +
               "&body=" + encodeURIComponent(lines.join("\n"));
