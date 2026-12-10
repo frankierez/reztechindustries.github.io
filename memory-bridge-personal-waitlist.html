@@ -250,7 +250,7 @@
   <body>
     <header class="wrap topbar">
       <a class="brand" href="#top"><strong>MEMORY&nbsp;BRIDGE</strong> <span>Personal</span></a>
-      <a class="btn btn-dark btn-sm" href="#join">Join the waitlist</a>
+      <a class="btn btn-dark btn-sm" href="https://frankieez.gumroad.com/l/gsdtfr">Buy Version 1 — $75</a>
     </header>
 
     <main id="top">
@@ -261,12 +261,13 @@
             <p class="eyebrow">For people who use more than one AI</p>
             <h1>Your AI shouldn&rsquo;t forget you when you switch.</h1>
             <p class="lede">You spent months teaching one assistant who you are, how you work and what you&rsquo;re building. <strong>MEMORY BRIDGE</strong> moves that memory to the next assistant, and keeps two assistants telling the same story, so you never start from zero again.</p>
+            <p style="margin: 28px 0 0;"><a class="btn btn-blue" href="https://frankieez.gumroad.com/l/gsdtfr">Buy Version 1 — $75 one time</a></p>
             <form class="join-form" data-join-form novalidate>
               <div class="join-row">
                 <input type="email" name="email" autocomplete="email" inputmode="email" placeholder="Your email address" aria-label="Your email address" required />
-                <button type="submit" class="btn btn-blue">Join the waitlist — $75 one time</button>
+                <button type="submit" class="btn btn-dark">Join the Version 2 waitlist</button>
               </div>
-              <p class="join-note">Join the waitlist by email. No card needed. Version 1: $75 one time. Version 2 launches January 9, 2027 at $89.99. No subscription.</p>
+              <p class="join-note">Version 1 is available now: $75 one time, instant PDF download. Version 2 launches January 9, 2027 at $89.99 &mdash; join the waitlist by email to hear first. No subscription.</p>
               <p class="form-status" role="status" aria-live="polite"></p>
             </form>
           </div>
@@ -368,9 +369,10 @@
           <p class="section-sub">Version 1 is $75 one time. Version 2 adds &ldquo;pick up where you left off&rdquo; and launches January 9, 2027 at $89.99.</p>
           <div class="price-grid">
             <div class="price-card best">
-              <p class="plan">Version 1 &middot; Join now</p>
+              <p class="plan">Version 1 &middot; Available now</p>
               <p class="amount"><span class="big">$75</span><span class="per">one time</span></p>
               <p class="terms">The Move and The Sync, check-before-you-trust, and kit updates for 12 months. Pay once and it&rsquo;s yours to keep. No subscription.</p>
+              <p style="margin: 18px 0 0;"><a class="btn btn-blue" href="https://frankieez.gumroad.com/l/gsdtfr">Buy Version 1 — $75</a></p>
             </div>
             <div class="price-card">
               <p class="plan">Version 2 &middot; Launches January 9, 2027</p>
@@ -380,7 +382,7 @@
           </div>
 
           <div class="join-panel">
-            <h3>Join the waitlist</h3>
+            <h3>Join the Version 2 waitlist</h3>
             <p>Joining is free and takes one email. Tap Join and your email app opens with your signup ready to send &mdash; every signup lands directly with Frankie.</p>
             <form data-join-form novalidate>
               <div class="field">
@@ -416,8 +418,8 @@
               <p>No. If you can copy, paste and follow steps, you can use it. It was built by a non-programmer.</p>
             </div>
             <div class="qa">
-              <h3>What does joining the waitlist cost?</h3>
-              <p>Nothing. You&rsquo;ll hear first when it opens. When you buy, Version 1 is $75 one time, and Version 2 is $89.99 one time from January 9, 2027 — no subscription.</p>
+              <h3>What does it cost?</h3>
+              <p>Version 1 is $75 one time, available now on <a href="https://frankieez.gumroad.com/l/gsdtfr">Gumroad</a>. Version 2 is $89.99 one time from January 9, 2027. Joining the Version 2 waitlist is free. No subscription.</p>
             </div>
             <div class="qa">
               <h3>How long are updates included?</h3>
@@ -455,14 +457,14 @@
               return;
             }
             var assistants = assistantsInput ? (assistantsInput.value || "").trim() : "";
-            var subject = "MEMORY BRIDGE Personal — Waitlist signup";
+            var subject = "MEMORY BRIDGE Personal — Version 2 waitlist signup";
             var lines = [
-              "Please add me to the MEMORY BRIDGE Personal waitlist.",
+              "Please add me to the MEMORY BRIDGE Personal Version 2 waitlist.",
               "",
               "My email: " + email
             ];
             if (assistants) lines.push("Assistants I use: " + assistants);
-            lines.push("", "I want MEMORY BRIDGE Personal Version 1 for the one-time price of $75 — no subscription.");
+            lines.push("", "Version 2: $89.99 one time, launching January 9, 2027.");
             var href = "mailto:" + OWNER +
               "?subject=" + encodeURIComponent(subject) +
               "&body=" + encodeURIComponent(lines.join("\n"));
